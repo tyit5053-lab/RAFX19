@@ -1,0 +1,178 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phones Database | Rafik Mehdi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(120deg, #000, #111);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px;
+        }
+
+        #title {
+            font-size: clamp(30px, 8vw, 60px);
+            color: crimson;
+            animation: move 4s infinite alternate;
+            text-shadow: 0 0 25px crimson;
+        }
+
+        @keyframes move {
+            from { transform: translateX(-40px); }
+            to { transform: translateX(40px); }
+        }
+
+        header p {
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+
+        /* Search */
+        .search {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .search input {
+            width: 90%;
+            max-width: 450px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .search input:focus {
+            border-color: crimson;
+            box-shadow: 0 0 10px crimson;
+        }
+
+        /* Phones Grid */
+        .phones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid crimson;
+            border-radius: 15px;
+            padding: 20px;
+            transition: 0.3s;
+            text-align: right;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px crimson;
+        }
+
+        .card h3 {
+            color: crimson;
+            margin-bottom: 5px;
+        }
+
+        .brand {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .specs {
+            font-size: 14px;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .price {
+            margin-top: 15px;
+            color: #00ffcc;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 id="title">RAFIK MEHDI</h1>
+    <p>قاعدة بيانات هواتف Samsung و iPhone (مواصفات + سعر)</p>
+</header>
+
+<div class="search">
+    <input type="text" id="search" placeholder="ابحث عن أي هاتف...">
+</div>
+
+<section class="phones" id="phones"></section>
+
+<script>
+    const phones = [
+        /* iPhone */
+        { brand:"Apple", name:"iPhone 11", specs:"6.1'' LCD | A13 Bionic | 4GB RAM", price:"450$" },
+        { brand:"Apple", name:"iPhone 12", specs:"6.1'' OLED | A14 Bionic | 4GB RAM", price:"550$" },
+        { brand:"Apple", name:"iPhone 13", specs:"6.1'' OLED | A15 Bionic | 4GB RAM", price:"650$" },
+        { brand:"Apple", name:"iPhone 14 Pro", specs:"6.1'' OLED 120Hz | A16 | 6GB RAM", price:"900$" },
+        { brand:"Apple", name:"iPhone 15 Pro", specs:"6.1'' OLED 120Hz | A17 Pro | Titanium", price:"1000$" },
+        /* Samsung S */
+        { brand:"Samsung", name:"Galaxy S21", specs:"6.2'' AMOLED | Exynos 2100 | 8GB RAM", price:"500$" },
+        { brand:"Samsung", name:"Galaxy S22 Ultra", specs:"6.8'' AMOLED | Snapdragon | 12GB RAM", price:"850$" },
+        { brand:"Samsung", name:"Galaxy S23 Ultra", specs:"6.8'' AMOLED | Snapdragon 8 Gen 2", price:"1000$" },
+        { brand:"Samsung", name:"Galaxy S24 Ultra", specs:"6.8'' AMOLED | Snapdragon 8 Gen 3", price:"1200$" },
+        /* Samsung A */
+        { brand:"Samsung", name:"Galaxy A34", specs:"6.6'' AMOLED | Dimensity | 6GB RAM", price:"300$" },
+        { brand:"Samsung", name:"Galaxy A54", specs:"6.4'' AMOLED | Exynos 1380 | 8GB RAM", price:"350$" },
+        { brand:"Samsung", name:"Galaxy A55", specs:"6.6'' AMOLED | Exynos 1480 | 8GB RAM", price:"400$" },
+        /* Samsung Fold */
+        { brand:"Samsung", name:"Galaxy Z Fold 5", specs:"Foldable AMOLED | Snapdragon 8 Gen 2", price:"1700$" },
+        { brand:"Samsung", name:"Galaxy Z Flip 5", specs:"Foldable AMOLED | Snapdragon 8 Gen 2", price:"900$" }
+    ];
+
+    const container = document.getElementById("phones");
+    const searchInput = document.getElementById("search");
+
+    function displayPhones(list) {
+        container.innerHTML = "";
+        list.forEach(phone => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <h3>${phone.name}</h3>
+                <div class="brand">${phone.brand}</div>
+                <div class="specs">${phone.specs}</div>
+                <div class="price">السعر: ${phone.price}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    searchInput.addEventListener("input", () => {
+        const value = searchInput.value.toLowerCase();
+        const filtered = phones.filter(p =>
+            p.name.toLowerCase().includes(value) || p.brand.toLowerCase().includes(value)
+        );
+        displayPhones(filtered);
+    });
+
+    // Initial display
+    displayPhones(phones);
+</script>
+</body>
+</html>
